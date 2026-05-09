@@ -1,0 +1,153 @@
+{
+  "user": {
+    "name": "Sanjeevani",
+    "nextPath": "Advanced UI Design",
+    "avatar": "https://lh3.googleusercontent.com/aida-public/AB6AXuB_KyXM3vwKTjyudd7YsCifliVX-V60MFWWD0jclbwvhQuqMaMumS9nbMP7srzyIUzgAPGM_09Njop0iXaCztkcSZjrKWdNJOr8UB4OOuS3_xEaglhNhE5-PknFIcMuToTjIq1QaOLuGPbxVOdtBd0XXOxeKsxKFwmkLy92CCILs7wS08BuVyH2qXYPyrsD9x9lCSfeuHjrbmWzQtQA4bXBDExroib2LeGChP019yKwvw0vaIuPYrAPuEAH_4g1W_p9hJ9vnLh_0to"
+  },
+  "stats": {
+    "lessonsCompleted": 64,
+    "testsCompleted": 17,
+    "quizzesCompleted": 42,
+    "flashcardsReviewed": 530
+  },
+  "achievements": [
+    {
+      "id": "a1",
+      "title": "7-Day Streak",
+      "description": "Completed a lesson every day for a week.",
+      "icon": "local_fire_department",
+      "badgeClass": "bg-tertiary-fixed",
+      "iconClass": "text-tertiary-container"
+    },
+    {
+      "id": "a2",
+      "title": "Quiz Master",
+      "description": "Scored 100% on 5 consecutive quizzes.",
+      "icon": "workspace_premium",
+      "badgeClass": "bg-secondary-container",
+      "iconClass": "text-secondary"
+    },
+    {
+      "id": "a3",
+      "title": "Fast Learner",
+      "description": "Finished a module in under 30 minutes.",
+      "icon": "star",
+      "badgeClass": "bg-primary-fixed",
+      "iconClass": "text-primary"
+    }
+  ],
+  "practiceTests": [
+    {
+      "id": "p1",
+      "track": "UX/UI Design",
+      "title": "Foundations of Layout",
+      "duration": 45,
+      "difficulty": "Intermediate",
+      "difficultyColor": "text-tertiary-container",
+      "icon": "signal_cellular_alt"
+    },
+    {
+      "id": "p2",
+      "track": "Data Science",
+      "title": "Python Basics",
+      "duration": 30,
+      "difficulty": "Beginner",
+      "difficultyColor": "text-secondary",
+      "icon": "signal_cellular_alt_1_bar"
+    },
+    {
+      "id": "p3",
+      "track": "Marketing",
+      "title": "SEO Strategies",
+      "duration": 60,
+      "difficulty": "Advanced",
+      "difficultyColor": "text-error",
+      "icon": "signal_cellular_alt"
+    },
+    {
+      "id": "p4",
+      "track": "Frontend",
+      "title": "Responsive Design Patterns",
+      "duration": 40,
+      "difficulty": "Intermediate",
+      "difficultyColor": "text-tertiary-container",
+      "icon": "signal_cellular_alt"
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "q1",
+      "title": "Math 101: Algebra",
+      "meta": "10 Questions",
+      "difficulty": "Easy",
+      "icon": "calculate",
+      "iconWrap": "bg-secondary/10",
+      "iconColor": "text-secondary"
+    },
+    {
+      "id": "q2",
+      "title": "World History",
+      "meta": "15 Questions",
+      "difficulty": "Medium",
+      "icon": "history_edu",
+      "iconWrap": "bg-tertiary-fixed",
+      "iconColor": "text-tertiary-container"
+    },
+    {
+      "id": "q3",
+      "title": "Biology: Cells",
+      "meta": "20 Questions",
+      "difficulty": "Hard",
+      "icon": "science",
+      "iconWrap": "bg-primary-fixed",
+      "iconColor": "text-primary"
+    },
+    {
+      "id": "q4",
+      "title": "Web Accessibility",
+      "meta": "12 Questions",
+      "difficulty": "Medium",
+      "icon": "accessibility_new",
+      "iconWrap": "bg-primary-fixed",
+      "iconColor": "text-primary"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "f1",
+      "title": "Spanish Vocab",
+      "subtitle": "Daily Essentials",
+      "cards": 50,
+      "icon": "language",
+      "gradient": "from-primary-container to-primary",
+      "subtitleColor": "text-primary-fixed-dim"
+    },
+    {
+      "id": "f2",
+      "title": "JS Array Methods",
+      "subtitle": "Web Dev Bootcamp",
+      "cards": 120,
+      "icon": "terminal",
+      "gradient": "from-secondary to-[#004f4f]",
+      "subtitleColor": "text-secondary-container"
+    },
+    {
+      "id": "f3",
+      "title": "Cognitive Biases",
+      "subtitle": "Psychology 201",
+      "cards": 35,
+      "icon": "psychology",
+      "gradient": "from-tertiary-container to-tertiary",
+      "subtitleColor": "text-tertiary-fixed-dim"
+    },
+    {
+      "id": "f4",
+      "title": "SQL Interview Prep",
+      "subtitle": "Database Fundamentals",
+      "cards": 68,
+      "icon": "database",
+      "gradient": "from-primary to-[#1f477b]",
+      "subtitleColor": "text-primary-fixed-dim"
+    }
+  ]
+}

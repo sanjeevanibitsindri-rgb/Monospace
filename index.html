@@ -1,0 +1,223 @@
+<!doctype html>
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Student Dashboard - edulearn</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              background: "#f9f9fe",
+              surface: "#f9f9fe",
+              primary: "#001e40",
+              secondary: "#006a6a",
+              tertiary: "#381300",
+              "primary-container": "#003366",
+              "primary-fixed-dim": "#a7c8ff",
+              "tertiary-fixed": "#ffdbca",
+              "tertiary-fixed-dim": "#ffb690",
+              "surface-variant": "#e2e2e7",
+              "surface-container-lowest": "#ffffff",
+              "surface-container-low": "#f4f3f8",
+              "surface-container": "#eeedf2",
+              "surface-container-high": "#e8e8ed",
+              "surface-container-highest": "#e2e2e7",
+              "secondary-container": "#90efef",
+              "tertiary-container": "#592300",
+              error: "#ba1a1a",
+              "on-primary": "#ffffff",
+              "on-secondary": "#ffffff",
+              "on-primary-container": "#a7c8ff",
+              "on-tertiary-fixed": "#341100",
+              "on-background": "#1a1c1f",
+              "on-surface": "#1a1c1f",
+              "on-surface-variant": "#43474f",
+              "outline-variant": "#c3c6d1"
+            },
+            fontFamily: {
+              display: ["Montserrat", "sans-serif"],
+              body: ["Inter", "sans-serif"]
+            },
+            boxShadow: {
+              1: "0 4px 6px -1px rgba(0, 51, 102, 0.05), 0 2px 4px -1px rgba(0, 51, 102, 0.05)",
+              2: "0 10px 15px -3px rgba(0, 51, 102, 0.1), 0 4px 6px -2px rgba(0, 51, 102, 0.05)"
+            }
+          }
+        }
+      };
+    </script>
+    <style>
+      .hide-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .hide-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-background font-body text-on-background antialiased selection:bg-secondary-container selection:text-primary">
+    <div class="flex min-h-screen">
+      <aside class="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-surface-variant bg-surface-container-lowest md:flex">
+        <div class="px-6 py-6 text-2xl font-bold text-primary">edulearn</div>
+        <nav id="sidebarNav" class="flex-1 space-y-2 px-4">
+          <button data-view="dashboard" class="side-link flex w-full items-center gap-3 rounded-lg px-4 py-3 text-left text-sm font-medium">
+            <span class="material-symbols-outlined">dashboard</span><span>Dashboard</span>
+          </button>
+          <button data-view="courses" class="side-link flex w-full items-center gap-3 rounded-lg px-4 py-3 text-left text-sm font-medium">
+            <span class="material-symbols-outlined">library_books</span><span>My Courses</span>
+          </button>
+          <button data-view="achievements" class="side-link flex w-full items-center gap-3 rounded-lg px-4 py-3 text-left text-sm font-medium">
+            <span class="material-symbols-outlined">emoji_events</span><span>Achievements</span>
+          </button>
+          <button data-view="profile" class="side-link flex w-full items-center gap-3 rounded-lg px-4 py-3 text-left text-sm font-medium">
+            <span class="material-symbols-outlined">person</span><span>Profile</span>
+          </button>
+        </nav>
+        <div class="border-t border-surface-variant p-4">
+          <div class="flex items-center gap-3">
+            <img class="h-12 w-12 rounded-full object-cover" alt="User Avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlTAA9ARK-nJ4IyoestnVt-wu_WhYxSvkC-YI09Kkk1fu8dAGvVekQJy1nboJx4ht5Tv4sQCugclxaOesNJ5FfcbBEt6jBGLh_WAECKN4HWq8-7KCh_JjIDm4g1v7Zap2RXwDYfHWeB2H5kSYpenqfxxvgagi96hNRJl198L2QYSFN52GpVPtyPpQujKIOG0jWQTNb7Cr1yOmFa2_eH7khmkDy1cdG4uq3CJKRuton8T3ojx7vz72bghJEQrkzaBSVvu7G493Nb7A" />
+            <div><p class="text-sm font-semibold">Alex Johnson</p><p class="text-xs text-on-surface-variant">Student</p></div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="flex min-w-0 flex-1 flex-col pb-20 md:pb-0">
+        <header class="sticky top-0 z-50 flex h-20 items-center gap-3 border-b border-surface-variant bg-surface/90 px-4 backdrop-blur md:px-6">
+          <button id="mobileMenuBtn" class="rounded-full p-2 hover:bg-surface-container md:hidden" aria-label="Open menu">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+          <div class="text-xl font-bold text-primary md:hidden">edulearn</div>
+          <label class="hidden w-full max-w-xl items-center gap-2 rounded-full border border-surface-variant bg-surface-container-low px-4 py-2 focus-within:border-primary md:flex">
+            <span class="material-symbols-outlined text-on-surface-variant">search</span>
+            <input id="searchInput" class="w-full border-none bg-transparent text-sm focus:ring-0" placeholder="Search courses, lessons, or people..." />
+          </label>
+          <div class="ml-auto flex items-center gap-2">
+            <button id="themeBtn" class="rounded-full p-2 hover:bg-surface-container" aria-label="Toggle theme"><span id="themeIcon" class="material-symbols-outlined">dark_mode</span></button>
+            <button id="notifyBtn" class="relative rounded-full p-2 hover:bg-surface-container" aria-label="Notifications">
+              <span class="material-symbols-outlined">notifications</span>
+              <span id="notifyDot" class="absolute right-2 top-2 h-2.5 w-2.5 rounded-full border-2 border-surface bg-error"></span>
+            </button>
+          </div>
+        </header>
+        <div id="mobileSearchWrap" class="hidden border-b border-surface-variant bg-surface-container-low px-4 py-3 md:hidden">
+          <label class="flex items-center gap-2 rounded-full border border-surface-variant bg-surface-container-lowest px-4 py-2 focus-within:border-primary">
+            <span class="material-symbols-outlined text-on-surface-variant">search</span>
+            <input id="mobileSearchInput" class="w-full border-none bg-transparent text-sm focus:ring-0" placeholder="Search courses, lessons, or people..." />
+          </label>
+        </div>
+
+        <nav id="mobileDrawer" class="hidden border-b border-surface-variant bg-surface-container-low p-3 md:hidden">
+          <div class="grid grid-cols-2 gap-2">
+            <button data-view="dashboard" class="mobile-link rounded-lg px-3 py-2 text-sm">Dashboard</button>
+            <button data-view="courses" class="mobile-link rounded-lg px-3 py-2 text-sm">Courses</button>
+            <button data-view="achievements" class="mobile-link rounded-lg px-3 py-2 text-sm">Achievements</button>
+            <button data-view="profile" class="mobile-link rounded-lg px-3 py-2 text-sm">Profile</button>
+          </div>
+        </nav>
+
+        <div class="mx-auto w-full max-w-7xl space-y-8 p-4 md:p-6">
+          <section class="space-y-2 pt-2">
+            <h1 class="text-4xl font-display font-bold text-primary">Welcome back, <span id="userName">Alex</span>.</h1>
+            <p id="welcomeSub" class="text-on-surface-variant">Ready to continue your journey? You have 2 lessons pending this week.</p>
+          </section>
+
+          <section id="dashboardView" class="space-y-8">
+            <div class="grid gap-6 lg:grid-cols-3">
+              <article class="relative overflow-hidden rounded-xl bg-gradient-to-br from-primary to-secondary p-6 text-on-primary shadow-2 lg:col-span-2">
+                <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at top right, white, transparent)"></div>
+                <div class="relative z-10 space-y-4">
+                  <div class="inline-flex items-center gap-2 rounded-full bg-white/20 px-3 py-1 text-xs font-semibold uppercase tracking-wider">
+                    <span class="material-symbols-outlined text-base">play_circle</span> Continue Learning
+                  </div>
+                  <h2 id="lessonTitle" class="text-3xl font-display font-bold">Advanced UX Research Methods</h2>
+                  <p id="lessonSub" class="text-white/90">Chapter 4: Qualitative Data Synthesis</p>
+                  <div>
+                    <div class="mb-1 flex justify-between text-sm font-semibold"><span id="lessonPercent">65% Completed</span><span id="lessonTime">15 mins left</span></div>
+                    <div class="h-3 w-full overflow-hidden rounded-full bg-white/30"><div id="lessonBar" class="h-full w-[65%] rounded-full bg-tertiary-fixed"></div></div>
+                  </div>
+                  <button id="resumeBtn" class="rounded-lg bg-tertiary-fixed px-6 py-3 font-semibold text-tertiary transition hover:bg-tertiary-fixed-dim">Resume Lesson</button>
+                </div>
+              </article>
+              <article class="rounded-xl border border-surface-variant bg-surface-container-lowest p-6 shadow-1">
+                <h3 class="text-xl font-display font-semibold">Learning Stats</h3>
+                <div id="statsGrid" class="mt-4 grid grid-cols-2 gap-3"></div>
+              </article>
+            </div>
+
+            <section>
+              <div class="mb-4 flex items-center justify-between">
+                <h3 class="text-2xl font-display font-semibold">Current Courses</h3>
+                <button id="viewAllBtn" class="text-sm font-semibold text-secondary hover:underline">View All</button>
+              </div>
+              <div id="courseGrid" class="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3"></div>
+            </section>
+          </section>
+
+          <section id="coursesView" class="hidden">
+            <h3 class="mb-4 text-2xl font-display font-semibold">My Courses</h3>
+            <div id="enrolledGrid" class="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3"></div>
+            <p id="enrolledEmpty" class="hidden rounded-lg border border-outline-variant bg-surface-container-low px-4 py-3 text-sm text-on-surface-variant">You have not enrolled in any course yet.</p>
+          </section>
+
+          <section id="achievementsView" class="hidden">
+            <h3 class="mb-4 text-2xl font-display font-semibold">Achievements</h3>
+            <div id="achievementGrid" class="grid grid-cols-1 gap-4 md:grid-cols-3"></div>
+          </section>
+
+          <section id="profileView" class="hidden">
+            <h3 class="mb-4 text-2xl font-display font-semibold">Profile</h3>
+            <div class="rounded-xl border border-surface-variant bg-surface-container-lowest p-6">
+              <p class="text-on-surface-variant">Manage your account preferences and learning goals.</p>
+              <div class="mt-4 flex gap-3">
+                <button id="editProfileBtn" class="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-on-primary">Edit Profile</button>
+                <button id="logoutBtn" class="rounded-lg border border-surface-variant px-4 py-2 text-sm font-medium">Log Out</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <footer class="hidden border-t border-surface-variant bg-surface-container-lowest md:block">
+      <div class="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-3 px-6 py-6 text-sm">
+        <span>© <span id="yearValue"></span> edulearn</span>
+        <div class="flex flex-wrap gap-2">
+          <button class="foot-btn rounded-lg px-3 py-1 hover:bg-surface-container">Courses</button>
+          <button class="foot-btn rounded-lg px-3 py-1 hover:bg-surface-container">About</button>
+          <button class="foot-btn rounded-lg px-3 py-1 hover:bg-surface-container">Support</button>
+        </div>
+      </div>
+    </footer>
+
+    <nav class="fixed bottom-0 z-50 flex h-20 w-full items-center justify-around border-t border-surface-variant bg-surface/95 backdrop-blur md:hidden">
+      <button data-view="dashboard" class="bottom-link flex h-full w-full flex-col items-center justify-center text-xs"><span class="material-symbols-outlined text-2xl">dashboard</span>Dashboard</button>
+      <button data-view="courses" class="bottom-link flex h-full w-full flex-col items-center justify-center text-xs"><span class="material-symbols-outlined text-2xl">library_books</span>Courses</button>
+      <button id="mobileSearchBtn" class="bottom-link flex h-full w-full flex-col items-center justify-center text-xs"><span class="material-symbols-outlined text-2xl">search</span>Search</button>
+      <button data-view="profile" class="bottom-link flex h-full w-full flex-col items-center justify-center text-xs"><span class="material-symbols-outlined text-2xl">person</span>Profile</button>
+    </nav>
+
+    <div id="toast" class="pointer-events-none fixed bottom-24 right-4 translate-y-3 rounded-md bg-primary px-4 py-2 text-sm font-medium text-on-primary opacity-0 transition md:bottom-6"></div>
+    <div id="modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/40 p-4">
+      <div class="w-full max-w-md rounded-xl bg-surface-container-lowest p-6 shadow-2">
+        <h3 id="modalTitle" class="text-xl font-display font-semibold text-primary"></h3>
+        <p id="modalText" class="mt-2 text-sm text-on-surface-variant"></p>
+        <button id="closeModalBtn" class="mt-4 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-on-primary">Close</button>
+      </div>
+    </div>
+
+    <script defer src="./app.js"></script>
+  </body>
+</html>
